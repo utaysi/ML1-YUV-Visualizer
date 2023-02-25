@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" role="img" aria-labelledby="pt pd">
+  <title id="pt">Frame pipeline</title>
+  <desc id="pd">MLCamera delivers YUV frames to YUVCaptureExample, which forwards them to YUVVisualizer. The visualizer uploads the Y, U and V planes as textures and a shader converts them to RGB on the GPU.</desc>
+  <defs>
+    <marker id="pa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#6e7681"/>
+    </marker>
+  </defs>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <rect width="1000" height="500" fill="#121418"/>
+    <text x="24" y="58" font-size="24" font-weight="700" fill="#ffffff">Frame pipeline</text>
+    <text x="24" y="86" font-size="15" fill="#b0b6c1">From the headset camera to a color texture, once per camera frame.</text>
+    <path d="M226 257.0H249" stroke="#6e7681" stroke-width="2.5" marker-end="url(#pa)"/><path d="M485 257.0H508" stroke="#6e7681" stroke-width="2.5" marker-end="url(#pa)"/><path d="M744 257.0H768" stroke="#6e7681" stroke-width="2.5" marker-end="url(#pa)"/>
+    <g transform="translate(24 112)">
+    <rect width="196" height="290" rx="3" fill="#1c1f25" stroke="#2c3038"/>
+    <rect width="196" height="4" fill="#39c5cf"/>
+    <rect x="14" y="22" width="24" height="24" fill="#39c5cf"/>
+    <text x="26" y="39" text-anchor="middle" font-size="14" font-weight="700" fill="#121418">1</text>
+    <text x="48" y="40" font-size="16" font-weight="700" fill="#ffffff">MLCamera</text>
+    <text x="18" y="72" font-size="14" fill="#b0b6c1">Magic Leap 1 camera</text>
+    <text x="18" y="93" font-size="14" fill="#b0b6c1">streams raw video</text>
+    <text x="18" y="114" font-size="14" fill="#b0b6c1">frames as YUV planes</text>
+    <rect x="14" y="212" width="168" height="24" rx="2" fill="#121418" stroke="#2c3038"/>
+    <text x="98.0" y="228.5" text-anchor="middle" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, 'Roboto Mono', monospace" font-size="12.5" fill="#c9d1d9">OnRawVideoFrame</text>
+    <rect x="14" y="242" width="168" height="24" rx="2" fill="#121418" stroke="#2c3038"/>
+    <text x="98.0" y="258.5" text-anchor="middle" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, 'Roboto Mono', monospace" font-size="12.5" fill="#c9d1d9">AvailableYUV</text>
+    
+    </g><g transform="translate(257 112)">
+    <rect width="222" height="290" rx="3" fill="#1c1f25" stroke="#2c3038"/>
+    <rect width="222" height="4" fill="#a371f7"/>
+    <rect x="14" y="22" width="24" height="24" fill="#a371f7"/>
+    <text x="26" y="39" text-anchor="middle" font-size="14" font-weight="700" fill="#121418">2</text>
+    <text x="48" y="40" font-size="16" font-weight="700" fill="#ffffff">YUVCaptureExample</text>
+    <text x="18" y="72" font-size="14" fill="#b0b6c1">Requests privileges</text>
+    <text x="18" y="93" font-size="14" fill="#b0b6c1">Connects camera (async)</text>
+    <text x="18" y="114" font-size="14" fill="#b0b6c1">Bumper starts / stops</text>
+    <text x="18" y="135" font-size="14" fill="#b0b6c1">Shows camera intrinsics</text>
+    <rect x="14" y="242" width="194" height="24" rx="2" fill="#121418" stroke="#2c3038"/>
+    <text x="111.0" y="258.5" text-anchor="middle" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, 'Roboto Mono', monospace" font-size="12.5" fill="#c9d1d9">OnCaptureDataReceived</text>
+    
+    </g><g transform="translate(516 112)">
+    <rect width="222" height="290" rx="3" fill="#1c1f25" stroke="#2c3038"/>
+    <rect width="222" height="4" fill="#f778ba"/>
+    <rect x="14" y="22" width="24" height="24" fill="#f778ba"/>
+    <text x="26" y="39" text-anchor="middle" font-size="14" font-weight="700" fill="#121418">3</text>
+    <text x="48" y="40" font-size="16" font-weight="700" fill="#ffffff">YUVVisualizer</text>
+    <rect x="14" y="242" width="194" height="24" rx="2" fill="#121418" stroke="#2c3038"/>
+    <text x="111.0" y="258.5" text-anchor="middle" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, 'Roboto Mono', monospace" font-size="12.5" fill="#c9d1d9">Buffer.BlockCopy rows</text>
+    <rect x="14" y="62" width="194" height="34" rx="2" fill="#121418" stroke="#2c3038"/><rect x="14" y="62" width="30" height="34" fill="#d9d9d9"/><text x="29" y="84.5" text-anchor="middle" font-size="15" font-weight="700" fill="#121418">Y</text><text x="54" y="84" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, 'Roboto Mono', monospace" font-size="13" fill="#c9d1d9">_MainTex</text><text x="198" y="84" text-anchor="end" font-size="13" fill="#8b949e">W × H</text><rect x="14" y="104" width="194" height="34" rx="2" fill="#121418" stroke="#2c3038"/><rect x="14" y="104" width="30" height="34" fill="#4f8cff"/><text x="29" y="126.5" text-anchor="middle" font-size="15" font-weight="700" fill="#121418">U</text><text x="54" y="126" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, 'Roboto Mono', monospace" font-size="13" fill="#c9d1d9">_UTex</text><text x="198" y="126" text-anchor="end" font-size="13" fill="#8b949e">W/2 × H/2</text><rect x="14" y="146" width="194" height="34" rx="2" fill="#121418" stroke="#2c3038"/><rect x="14" y="146" width="30" height="34" fill="#ff4f6d"/><text x="29" y="168.5" text-anchor="middle" font-size="15" font-weight="700" fill="#121418">V</text><text x="54" y="168" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, 'Roboto Mono', monospace" font-size="13" fill="#c9d1d9">_VTex</text><text x="198" y="168" text-anchor="end" font-size="13" fill="#8b949e">W/2 × H/2</text><text x="18" y="210" font-size="14" fill="#b0b6c1">Drops stride padding, then</text><text x="18" y="231" font-size="14" fill="#b0b6c1">uploads each plane</text>
+    </g><g transform="translate(776 112)">
+    <rect width="200" height="290" rx="3" fill="#1c1f25" stroke="#2c3038"/>
+    <rect width="200" height="4" fill="#3fb950"/>
+    <rect x="14" y="22" width="24" height="24" fill="#3fb950"/>
+    <text x="26" y="39" text-anchor="middle" font-size="14" font-weight="700" fill="#121418">4</text>
+    <text x="48" y="40" font-size="16" font-weight="700" fill="#ffffff">GPU</text>
+    <text x="18" y="72" font-size="14" fill="#b0b6c1">Shader merges the</text>
+    <text x="18" y="93" font-size="14" fill="#b0b6c1">planes into RGB and</text>
+    <text x="18" y="114" font-size="14" fill="#b0b6c1">blits into a texture</text>
+    <text x="18" y="135" font-size="14" fill="#b0b6c1">shown in the scene</text>
+    <rect x="14" y="212" width="172" height="24" rx="2" fill="#121418" stroke="#2c3038"/>
+    <text x="100.0" y="228.5" text-anchor="middle" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, 'Roboto Mono', monospace" font-size="12.5" fill="#c9d1d9">YUV_Camera_Shader</text>
+    <rect x="14" y="242" width="172" height="24" rx="2" fill="#121418" stroke="#2c3038"/>
+    <text x="100.0" y="258.5" text-anchor="middle" font-family="SFMono-Regular, Consolas, 'Liberation Mono', Menlo, 'Roboto Mono', monospace" font-size="12.5" fill="#c9d1d9">CommandBuffer.Blit</text>
+    
+    </g>
+    <path d="M30 432V442H214V432" fill="none" stroke="#39c5cf" stroke-width="2" stroke-opacity="0.8"/><text x="122.0" y="466" text-anchor="middle" font-size="14" font-weight="600" fill="#39c5cf">Lumin SDK</text><path d="M263 432V442H732V432" fill="none" stroke="#a371f7" stroke-width="2" stroke-opacity="0.8"/><text x="497.5" y="466" text-anchor="middle" font-size="14" font-weight="600" fill="#a371f7">CPU (C#), every frame</text><path d="M782 432V442H970V432" fill="none" stroke="#3fb950" stroke-width="2" stroke-opacity="0.8"/><text x="876.0" y="466" text-anchor="middle" font-size="14" font-weight="600" fill="#3fb950">GPU</text>
+  </g>
+</svg>
